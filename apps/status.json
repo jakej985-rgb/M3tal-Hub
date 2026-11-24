@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-09-30T23:45:00Z",
+  "last_updated": "2026-11-24T05:19:06.909681+00:00",
   "releases": {
     "monster-lab": {
       "status": "ready",
@@ -15,9 +15,10 @@
     },
     "idle-animals": {
       "status": "ready",
-      "version": "1.0.0+1.2",
-      "last_released": "2026-09-30",
-      "build_status": "configured"
+      "build_status": "success",
+      "version": "main",
+      "ref": "10f70b436e1caf5da430b3dc23824c810dc88e36",
+      "last_released": "2026-11-24T05:19:06.909643+00:00"
     },
     "subaru-specs-n-parts": {
       "status": "ready",
