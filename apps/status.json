@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-11-27T22:52:45.713050+00:00",
+  "last_updated": "2026-11-27T23:00:20.359709+00:00",
   "releases": {
     "monster-lab": {
       "status": "ready",
@@ -17,8 +17,8 @@
       "status": "ready",
       "build_status": "success",
       "version": "main",
-      "ref": "de47f2b3bfbfe4714d38df33676d9a33bd496a93",
-      "last_released": "2026-11-27T22:52:45.713031+00:00"
+      "ref": "0389812885d9c72f9edc764ef161fd58020b7587",
+      "last_released": "2026-11-27T23:00:20.359687+00:00"
     },
     "subaru-specs-n-parts": {
       "status": "ready",
