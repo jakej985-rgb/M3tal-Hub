@@ -1244,18 +1244,18 @@ apps:
     repo_url: https://github.com/jakej985-rgb/m3tal-plugins
 
   # Shared Libraries, SDKs, and Templates
-  - id: m3tal-ui-kit
-    name: M3tal UI Kit
-    repo: m3tal-ui-kit
+  - id: m3tal-design-system
+    name: M3tal Design System
+    repo: m3tal-design-system
     type: library
     category: libraries
-    platforms: [dart]
+    platforms: [dart, web]
     enabled: false
     status: active
     version: 0.1.0
     package: dart-pkg
-    description: Shared Flutter and web design system, theme tokens, and component kit.
-    repo_url: https://github.com/jakej985-rgb/m3tal-ui-kit
+    description: Shared M3tal design system — tokens, themes, and component specs for Flutter and web (m3tal_ui).
+    repo_url: https://github.com/jakej985-rgb/m3tal-design-system
 
   - id: m3tal-hub-template
     name: M3tal Hub Template
