@@ -112,7 +112,7 @@
       "build_status": "package",
       "package_status": "gpg-keyring"
     },
-    "m3tal-ui-kit": {
+    "m3tal-design-system": {
       "status": "active",
       "version": "0.1.0",
       "last_released": null,
