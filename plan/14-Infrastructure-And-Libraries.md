@@ -5,7 +5,6 @@ These repositories should not be blindly treated as Pages applications.
 ## Infrastructure / backend
 - m3tal-core
 - m3tal-api
-- m3tal-godash
 - m3tal-stack
 - m3tal-apt-key
 - m3tal-docs

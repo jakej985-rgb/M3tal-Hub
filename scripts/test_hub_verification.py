@@ -31,7 +31,6 @@ def test_manifest_and_status():
 
     # Required repositories from Plan 14 and task
     expected_infra_libs = [
-        "m3tal-godash",
         "m3tal-core",
         "m3tal-api",
         "m3tal-stack",
@@ -88,7 +87,6 @@ def test_deploy_workflow_safeguards():
     # Infrastructure, libraries, and disabled/planned apps must be rejected
     rejected_list = [
         "munchkin-companion-app",
-        "m3tal-godash",
         "m3tal-core",
         "m3tal-api",
         "m3tal-stack",
@@ -159,7 +157,6 @@ def test_hub_generator():
 
     # Verify all projects are present
     expected_projects = [
-        "M3tal GoDash",
         "M3tal Core",
         "M3tal API",
         "M3tal Stack",
@@ -493,7 +490,6 @@ def test_plan_14_infrastructure_and_libraries():
 
     # 1. Exhaustive check of Plan 14 components
     infra_library_specs = {
-        "m3tal-godash": {"category": "infrastructure", "type": "service", "version": "0.2.0", "package": "service"},
         "m3tal-core": {"category": "infrastructure", "type": "library", "version": "0.24.6", "package": "deb"},
         "m3tal-api": {"category": "infrastructure", "type": "service", "version": "0.1.0", "package": "service"},
         "m3tal-stack": {"category": "infrastructure", "type": "infrastructure", "version": "1.0.0", "package": "docker-compose"},
@@ -690,7 +686,6 @@ def test_multi_platform_badges():
         "comicinfo-generator": ["os-docker", "os-tool"],
         "shop-manager": ["os-desktop", "os-linux", "os-windows"],
         "infernal-ink-steel-suite": ["os-desktop", "os-linux", "os-windows"],
-        "m3tal-godash": ["os-linux", "os-docker"],
         "m3tal-api": ["os-linux", "os-docker"],
         "m3tal-design-system": ["os-dart"],
         "ytmusicapi": ["os-python"],
