@@ -37,7 +37,7 @@ jobs:
           f = q("GET", f"{a}/{p}?ref={b}")
           t = base64.b64decode(f["content"]).decode("utf-8")
           s = t.index('          import json, os\n          from datetime import datetime, timezone')
-          e = t.index('          app_id = "${{ steps.target.outputs.app_id }}"', s)
+          e = t.index('          app_id = "', s)
           n = '''          import json, os
                     import yaml
                     from datetime import datetime, timezone
