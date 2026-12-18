@@ -490,7 +490,7 @@ def test_plan_14_infrastructure_and_libraries():
 
     # 1. Exhaustive check of Plan 14 components
     infra_library_specs = {
-        "m3tal-core": {"category": "infrastructure", "type": "library", "version": "0.24.6", "package": "deb"},
+        "m3tal-core": {"category": "infrastructure", "type": "library", "version": "0.25.8", "package": "deb"},
         "m3tal-api": {"category": "infrastructure", "type": "service", "version": "0.1.0", "package": "service"},
         "m3tal-stack": {"category": "infrastructure", "type": "infrastructure", "version": "1.0.0", "package": "docker-compose"},
         "m3tal-apt-key": {"category": "infrastructure", "type": "package", "version": "1.0.0", "package": "gpg-keyring"},

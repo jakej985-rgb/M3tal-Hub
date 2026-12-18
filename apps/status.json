@@ -79,7 +79,7 @@
     },
     "m3tal-core": {
       "status": "active",
-      "version": "0.24.6",
+      "version": "0.25.8",
       "last_released": null,
       "build_status": "deb",
       "package_status": "deb"
