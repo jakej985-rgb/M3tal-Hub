@@ -3,7 +3,7 @@
 > **Phase**: Phase 13 — M3tal Hub Integration  
 > **Hub URL**: `https://jakej985-rgb.github.io/M3tal-Hub/`  
 > **APT Repository URL**: `https://jakej985-rgb.github.io/m3tal-apt-key/`  
-> **Current package candidate**: `m3tal` **0.24.6**  
+> **Current package candidate**: `m3tal` **0.25.8**  
 > **Status**: Completed & Validated
 >
 > **Note**: the `m3tal-apt-key/` directory inside this repository is a stale
@@ -89,7 +89,7 @@ The M3tal software distribution architecture maintains a strict separation betwe
   - **Step 4**: Runtime endpoints — embedded Web GUI at `http://localhost:5050/gui/` and REST API at `http://localhost:5050/api/v2` (port configurable via `API_PORT` in `/etc/m3tal/.env`).
   - **Plugins**: Ecosystem plugins (`m3tal-plugin-compose`, `m3tal-plugin-docker-monitor`, `m3tal-plugin-mesh`, `m3tal-plugin-mesh-cluster`, `m3tal-plugin-mesh-node`) install via the same APT repository and are auto-discovered by M3tal Core.
 - **Release Information**:
-  - Displays version `v0.24.6 Debian Release` with package format `.deb`.
+  - Displays version `v0.25.8 Debian Release` with package format `.deb`.
 
 ### 2.3 Hub Homepage Directory (`index.html`)
 - **Location**: `/index.html`

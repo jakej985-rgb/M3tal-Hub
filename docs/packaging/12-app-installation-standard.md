@@ -33,7 +33,7 @@ All Debian binary packages in the M3tal ecosystem must adhere to standard naming
 1. **Prefix**: Every application package name must be prefixed with `m3tal-`.
 2. **Casing**: Strictly lowercase alphanumeric characters and hyphens (`[a-z0-9-]+`).
 3. **Core Exception**: The foundational orchestration package is named `m3tal` and provides the virtual package `m3tal-core` via `Provides: m3tal-core`.
-4. **Archive Filename**: `<package>_<version>_<arch>.deb` (e.g., `m3tal_0.24.6_amd64.deb`). The Debian control `Version` field must omit any `v` prefix.
+4. **Archive Filename**: `<package>_<version>_<arch>.deb` (e.g., `m3tal_0.25.8_amd64.deb`). The Debian control `Version` field must omit any `v` prefix.
 
 ### Ecosystem Package Registry Mapping
 
