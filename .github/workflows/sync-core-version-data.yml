@@ -1,0 +1,57 @@
+name: Sync m3tal-core version data
+
+on:
+  push:
+    branches:
+      - docs/update-m3tal-core-version
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    if: contains(github.event.head_commit.message, 'sync m3tal-core version data')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/update-m3tal-core-version
+
+      - name: Apply version data edits
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          q = Path("apps/status.json")
+          t = q.read_text(encoding="utf-8")
+          assert t.count('"version": "0.24.6"') == 1, "expected one 0.24.6 in status.json"
+          t = t.replace('"version": "0.24.6"', '"version": "0.25.8"', 1)
+          json.loads(t)
+          q.write_text(t, encoding="utf-8")
+
+          p = Path("scripts/test_hub_verification.py")
+          s = p.read_text(encoding="utf-8")
+          old = '"m3tal-core": {"category": "infrastructure", "type": "library", "version": "0.24.6", "package": "deb"}'
+          new = '"m3tal-core": {"category": "infrastructure", "type": "library", "version": "0.25.8", "package": "deb"}'
+          assert s.count(old) == 1, f"expected one old line, found {s.count(old)}"
+          p.write_text(s.replace(old, new, 1), encoding="utf-8")
+          print("updated status.json and test expectation to 0.25.8")
+          PY
+
+      - name: Run verification suite
+        run: |
+          python3 -m py_compile scripts/test_hub_verification.py
+          pip install --quiet pyyaml
+          python3 scripts/test_hub_verification.py
+
+      - name: Commit and remove helper
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/sync-core-version-data.yml
+          git add -A
+          git commit -q -m "chore: sync m3tal-core version data to 0.25.8"
+          git push origin HEAD:docs/update-m3tal-core-version
