@@ -25,12 +25,12 @@ jobs:
           from pathlib import Path
           p = Path("scripts/verify_track5_packaging_and_hub.py")
           s = p.read_text(encoding="utf-8")
-          assert s.count("0.24.6") == 3, f"expected 3 occurrences, found {s.count('0.24.6')}"
+          assert s.count("0.24.6") == 4, f"expected 4 occurrences, found {s.count('0.24.6')}"
           s = s.replace("0.24.6", "0.25.8")
           p.write_text(s, encoding="utf-8")
           assert "0.24.6" not in s
-          assert s.count("0.25.8") == 3
-          print("updated 3 references to 0.25.8")
+          assert s.count("0.25.8") == 4
+          print("updated 4 occurrences to 0.25.8")
           PY
 
       - name: Validate script
