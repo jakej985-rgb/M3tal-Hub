@@ -45,7 +45,6 @@ All Debian binary packages in the M3tal ecosystem must adhere to standard naming
 | `m3tal-plugin-mesh` | Plugins | `m3tal-plugin-mesh` | Plugin (auto-discovered by Core) | Tight (`Depends: m3tal`) |
 | `m3tal-plugin-mesh-cluster` | Plugins | `m3tal-plugin-mesh-cluster` | Plugin (auto-discovered by Core) | Tight (`Depends: m3tal`) |
 | `m3tal-plugin-mesh-node` | Plugins | `m3tal-plugin-mesh-node` | Plugin (auto-discovered by Core) | Tight (`Depends: m3tal`) |
-| `m3tal-godash` | Infrastructure | `m3tal-godash` | `/usr/bin/m3tal-godash` | Tight (`Depends: m3tal`) |
 | `m3tal-api` | Infrastructure | `m3tal-api` | `/usr/bin/m3tal-api` | Tight (`Depends: m3tal`) |
 | `comicinfo-generator`| Tooling / CLI | `m3tal-comicinfo` | `/usr/bin/comicinfo` | Standalone |
 | `gps-speedometer` | Utilities | `m3tal-gps-speedometer` | `/usr/bin/gps-speedometer` | Standalone |

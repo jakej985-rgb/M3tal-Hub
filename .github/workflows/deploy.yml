@@ -262,21 +262,36 @@ jobs:
         run: |
           python3 - << 'EOF'
           import json, os
+          import yaml
           from datetime import datetime, timezone
 
           repo_status_path = "hub/apps/status.json"
           site_status_path = "_site/apps/status.json"
+          manifest_path = "hub/apps/manifest.yml"
+
+          with open(manifest_path, 'r', encoding='utf-8') as f:
+              manifest = yaml.safe_load(f) or {}
+          valid_app_ids = {
+              app["id"] for app in manifest.get("apps", []) if app.get("id")
+          }
+
           status = {"releases": {}}
           if os.path.exists(repo_status_path):
               with open(repo_status_path, 'r', encoding='utf-8') as f:
                   status = json.load(f)
+          status["releases"] = {
+              k: v for k, v in status.get("releases", {}).items()
+              if k in valid_app_ids
+          }
 
           if os.path.exists(site_status_path):
               try:
                   with open(site_status_path, 'r', encoding='utf-8') as f:
                       site_status = json.load(f)
                   for k, v in site_status.get("releases", {}).items():
-                      if k in status.setdefault("releases", {}):
+                      if k not in valid_app_ids:
+                          continue
+                      if k in status["releases"]:
                           if v.get("build_status") == "success":
                               status["releases"][k]["build_status"] = "success"
                               if v.get("last_released"):
@@ -309,6 +324,25 @@ jobs:
           mkdir -p _site/apps
           cp hub/apps/manifest.yml _site/apps/
           cp hub/apps/status.json _site/apps/
+
+      - name: Remove Cached App Pages Not In Manifest
+        run: |
+          python3 - << 'EOF'
+          import glob, os
+          import yaml
+
+          with open("hub/apps/manifest.yml", "r", encoding="utf-8") as f:
+              manifest = yaml.safe_load(f) or {}
+          valid_pages = {
+              f"{app['id']}.html"
+              for app in manifest.get("apps", [])
+              if app.get("id")
+          }
+          for page_path in glob.glob("_site/apps/*.html"):
+              if os.path.basename(page_path) not in valid_pages:
+                  print(f"Removing cached app page not in manifest: {page_path}")
+                  os.remove(page_path)
+          EOF
 
       - name: Commit Updated Site to gh-pages Branch
         run: |

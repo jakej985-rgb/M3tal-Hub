@@ -720,19 +720,6 @@ apps:
             docker compose ps
 
   # Infrastructure and Backend Services
-  - id: m3tal-godash
-    name: M3tal GoDash
-    repo: m3tal-godash
-    type: service
-    category: infrastructure
-    platforms: [linux, docker]
-    enabled: false
-    status: active
-    version: 0.2.0
-    package: service
-    description: Go dashboard backend service and operational system metrics.
-    repo_url: https://github.com/jakej985-rgb/m3tal-godash
-
   - id: m3tal-core
     name: M3tal Core
     repo: m3tal-core
