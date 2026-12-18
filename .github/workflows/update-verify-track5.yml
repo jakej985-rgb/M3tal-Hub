@@ -1,0 +1,50 @@
+name: Update verify_track5 packaging version
+
+on:
+  push:
+    branches:
+      - docs/update-m3tal-core-version
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: contains(github.event.head_commit.message, 'verify_track5')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout branch
+        uses: actions/checkout@v4
+        with:
+          ref: docs/update-m3tal-core-version
+
+      - name: Update verify_track5 script
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("scripts/verify_track5_packaging_and_hub.py")
+          s = p.read_text(encoding="utf-8")
+          assert s.count("0.24.6") == 3, f"expected 3 occurrences, found {s.count('0.24.6')}"
+          s = s.replace("0.24.6", "0.25.8")
+          p.write_text(s, encoding="utf-8")
+          assert "0.24.6" not in s
+          assert s.count("0.25.8") == 3
+          print("updated 3 references to 0.25.8")
+          PY
+
+      - name: Validate script
+        run: |
+          python3 -m py_compile scripts/verify_track5_packaging_and_hub.py
+          grep -n "0.25.8" scripts/verify_track5_packaging_and_hub.py
+          git diff --stat
+
+      - name: Commit and remove helper
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git rm -q .github/workflows/update-verify-track5.yml
+          git add -A
+          git commit -q -m "chore: update verify_track5 packaging version to 0.25.8"
+          git push origin HEAD:docs/update-m3tal-core-version
