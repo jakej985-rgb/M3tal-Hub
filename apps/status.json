@@ -77,16 +77,9 @@
       "build_status": "suite",
       "package_status": "suite"
     },
-    "m3tal-godash": {
-      "status": "active",
-      "version": "0.2.0",
-      "last_released": null,
-      "build_status": "service",
-      "package_status": "service"
-    },
     "m3tal-core": {
       "status": "active",
-      "version": "0.24.6",
+      "version": "0.25.8",
       "last_released": null,
       "build_status": "deb",
       "package_status": "deb"

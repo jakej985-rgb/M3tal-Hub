@@ -720,19 +720,6 @@ apps:
             docker compose ps
 
   # Infrastructure and Backend Services
-  - id: m3tal-godash
-    name: M3tal GoDash
-    repo: m3tal-godash
-    type: service
-    category: infrastructure
-    platforms: [linux, docker]
-    enabled: false
-    status: active
-    version: 0.2.0
-    package: service
-    description: Go dashboard backend service and operational system metrics.
-    repo_url: https://github.com/jakej985-rgb/m3tal-godash
-
   - id: m3tal-core
     name: M3tal Core
     repo: m3tal-core
@@ -742,7 +729,7 @@ apps:
     - linux
     enabled: false
     status: active
-    version: 0.25.4
+    version: 0.25.8
     package: deb
     apt_package: m3tal
     description: M3tal Core runtime and plugin host. Ships the embedded Web GUI (/gui/),
@@ -751,6 +738,30 @@ apps:
       packages.
     repo_url: https://github.com/jakej985-rgb/m3tal-core
     changelog:
+    - version: 0.25.8
+      date: '2026-12-09'
+      tag: Release
+      notes:
+      - 'chore(release): auto-bump version to v0.25.8 [skip ci]'
+      - Debian package (.deb) binary distribution.
+    - version: 0.25.7
+      date: '2026-12-09'
+      tag: Release
+      notes:
+      - 'chore(release): auto-bump version to v0.25.7 [skip ci]'
+      - Debian package (.deb) binary distribution.
+    - version: 0.25.6
+      date: '2026-12-09'
+      tag: Release
+      notes:
+      - 'chore(release): auto-bump version to v0.25.6 [skip ci]'
+      - Debian package (.deb) binary distribution.
+    - version: 0.25.5
+      date: '2026-12-09'
+      tag: Release
+      notes:
+      - 'chore(release): auto-bump version to v0.25.5 [skip ci]'
+      - Debian package (.deb) binary distribution.
     - version: 0.25.4
       date: '2026-12-02'
       tag: Release
