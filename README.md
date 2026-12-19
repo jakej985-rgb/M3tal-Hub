@@ -34,7 +34,7 @@ sudo apt install -y m3tal-plugin-compose m3tal-plugin-docker-monitor \
 ```
 
 Canonical GPG fingerprint: `5F84 FE50 A401 11C9 8141 0E11 775A D147 3BF2 5102`
-(current package candidate: `m3tal` **0.24.6**).
+(current package candidate: `m3tal` **0.25.8**).
 
 > **Note:** the `m3tal-apt-key/` directory inside this repository is a stale
 > mirrored snapshot of the apt repository docs kept for reference. The

@@ -13,7 +13,7 @@ import re
 
 HUB_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 APT_KEY_ROOT = "/home/m3tal/apps/m3tal-apt-key"
-DEB_PATH = os.path.join(APT_KEY_ROOT, "pool", "main", "m3tal", "m3tal_0.24.6_amd64.deb")
+DEB_PATH = os.path.join(APT_KEY_ROOT, "pool", "main", "m3tal", "m3tal_0.25.8_amd64.deb")
 CURRENT_FINGERPRINT = "5F84 FE50 A401 11C9 8141 0E11 775A D147 3BF2 5102"
 PUBLISHED_APT_PACKAGES = [
     "m3tal",
@@ -35,7 +35,7 @@ def check_deb_packaging():
     res_control = subprocess.run(["dpkg-deb", "-I", DEB_PATH], capture_output=True, text=True, check=True)
     control_out = res_control.stdout
     assert "Package: m3tal" in control_out, "Package name is not 'm3tal'"
-    assert "Version: 0.24.6" in control_out, "Package version is not 0.24.6"
+    assert "Version: 0.25.8" in control_out, "Package version is not 0.25.8"
     assert "Architecture: amd64" in control_out, "Architecture is not amd64"
 
     res_contents = subprocess.run(["dpkg-deb", "-c", DEB_PATH], capture_output=True, text=True, check=True)
@@ -135,7 +135,7 @@ def check_hub_integration_files():
     assert "curl -fsSL https://jakej985-rgb.github.io/m3tal-apt-key/install.sh" in core_html, "m3tal-core.html missing repo setup bootstrap"
     assert "systemctl status m3tal-api.service" in core_html, "m3tal-core.html missing systemctl service status"
     assert "http://localhost:5050/gui/" in core_html, "m3tal-core.html missing Web GUI URL"
-    assert "0.24.6" in core_html, "m3tal-core.html missing current version changelog entry"
+    assert "0.25.8" in core_html, "m3tal-core.html missing current version changelog entry"
 
     # Verify m3tal-apt-key.html
     key_html = open(apt_key_page, "r").read()
